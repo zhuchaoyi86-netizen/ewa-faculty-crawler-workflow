@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlsplit
 
 
-BASE_DIR = Path("/Users/xinxinhuashe/Documents/易达威实习")
+BASE_DIR = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = BASE_DIR / "scripts" / "teacher_profile_pipeline.py"
 if str(SCRIPT_PATH.parent) not in sys.path:
     sys.path.insert(0, str(SCRIPT_PATH.parent))

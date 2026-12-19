@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 
-BASE_DIR = Path("/Users/xinxinhuashe/Documents/易达威实习")
+BASE_DIR = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = BASE_DIR / "scripts"
 
 if str(SCRIPT_DIR.resolve()) not in sys.path:

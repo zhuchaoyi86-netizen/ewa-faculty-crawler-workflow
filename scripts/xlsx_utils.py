@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import shutil
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -96,14 +96,16 @@ def uniquify_sheet_name(name: str, used_names: set[str]) -> str:
     cleaned = "".join("_" if char in INVALID_SHEET_CHARS else char for char in name).strip()
     cleaned = cleaned.strip("'") or "Sheet"
     cleaned = cleaned[:31]
-    if cleaned not in used_names:
+    existing = {name.casefold() for name in used_names}
+    if cleaned.casefold() not in existing:
         return cleaned
 
-    base = cleaned[:28] or "Sheet"
+    base = cleaned
     counter = 2
     while True:
-        candidate = f"{base}_{counter}"[:31]
-        if candidate not in used_names:
+        suffix = f"_{counter}"
+        candidate = base[:31 - len(suffix)] + suffix
+        if candidate.casefold() not in existing:
             return candidate
         counter += 1
 
@@ -135,7 +137,7 @@ def build_workbook_xml(sheets: list[dict[str, object]]) -> str:
     parts = []
     for index, sheet in enumerate(sheets, start=1):
         parts.append(
-            f'<sheet name="{escape(str(sheet["name"]))}" sheetId="{index}" '
+            f'<sheet name={quoteattr(str(sheet["name"]))} sheetId="{index}" '
             f'r:id="rId{index}"/>'
         )
     joined = "".join(parts)

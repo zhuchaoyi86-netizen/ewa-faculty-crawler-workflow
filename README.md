@@ -8,10 +8,10 @@
 
 配套文档：
 
-- [项目成果说明.md](/Users/xinxinhuashe/Documents/易达威实习/项目成果说明.md)
-- [CHANGELOG.md](/Users/xinxinhuashe/Documents/易达威实习/CHANGELOG.md)
+- [项目成果说明.md](./项目成果说明.md)
+- [CHANGELOG.md](./CHANGELOG.md)
 
-其非单个“采集脚本”，而是一套连续交付的工作流：
+工作流程
 
 - 输入教师列表页 URL 或已有 CSV
 - 自动打开个人主页补采邮箱、职称、简介
@@ -514,3 +514,7 @@ python3 scripts/同步汇总xlsx.py
 - 站点规则
 
 进一步模块化。
+
+## 离线验证
+
+在仓库根目录运行 `python3 -m unittest -v test_export`。测试使用临时工作簿，检查特殊字符、重复表名和数据回读，无需访问高校网站。实际采集前请确认授权与网站访问规则，避免把个人联系方式或原始导出文件提交到仓库。

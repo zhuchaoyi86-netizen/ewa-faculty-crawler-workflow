@@ -10,7 +10,7 @@ from pathlib import Path
 from xlsx_utils import read_first_sheet
 
 
-BASE_DIR = Path("/Users/xinxinhuashe/Documents/易达威实习")
+BASE_DIR = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = BASE_DIR / "输出结果"
 DEFAULT_DATE = date.today().isoformat()
 REQUIRED_FIELDS = ("姓名", "职称", "邮箱", "学校", "学院", "采集人", "采集日期", "简介", "主页")

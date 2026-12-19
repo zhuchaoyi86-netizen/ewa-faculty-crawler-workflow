@@ -23,7 +23,7 @@ from typing import Dict, List
 OUTPUT_HEADERS = ["姓名", "主页", "学校", "学院"]
 URL_RE = re.compile(r"^https?://", re.IGNORECASE)
 NAME_RE = re.compile(r"[\u4e00-\u9fa5·]{2,10}")
-BASE_DIR = Path("/Users/xinxinhuashe/Documents/易达威实习")
+BASE_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT_DIR = BASE_DIR / "原始输入"
 CLEAN_OUTPUT_DIR = BASE_DIR / "清洗结果"
 SCHOOL_SUFFIXES = ("大学", "学校", "研究院")
